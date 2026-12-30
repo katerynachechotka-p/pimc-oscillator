@@ -32,3 +32,8 @@ Units: ħ = m = ω = 1, V(x) = x²/2. Exact result: ⟨x²⟩ = ½ coth(β/2).
 | 32 | $0.508 \pm 0.011$ | 0.518 |
 
 Continuum limit (M → ∞): 0.5187. Because the action is Gaussian, the discretised answer for each M is known exactly, so the table separates the statistical error (PIMC vs that column) from the τ² discretisation error (that column vs 0.5187).
+
+# How to run
+
+pip install numpy
+python pimc.py
