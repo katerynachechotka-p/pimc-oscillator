@@ -22,11 +22,13 @@ Units: ħ = m = ω = 1, V(x) = x²/2. Exact result: ⟨x²⟩ = ½ coth(β/2).
 
 
 
-## First results (β = 4, 20,000 sweeps)
-Beads M	PIMC ⟨x²⟩	Exact for this M
-4	0.471 ± 0.006	0.467
-8	0.501 ± 0.008	0.504
-16	0.521 ± 0.011	0.515
-32	0.508 ± 0.011	0.518
+## First results ($\beta = 4$, 20,000 sweeps)
+
+| Beads $M$ | PIMC $\langle x^2 \rangle$ | Exact for this $M$ |
+| :--- | :--- | :--- |
+| 4 | $0.471 \pm 0.006$ | 0.467 |
+| 8 | $0.501 \pm 0.008$ | 0.504 |
+| 16 | $0.521 \pm 0.011$ | 0.515 |
+| 32 | $0.508 \pm 0.011$ | 0.518 |
 
 Continuum limit (M → ∞): 0.5187. Because the action is Gaussian, the discretised answer for each M is known exactly, so the table separates the statistical error (PIMC vs that column) from the τ² discretisation error (that column vs 0.5187).
