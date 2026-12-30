@@ -14,7 +14,7 @@ Units: ħ = m = ω = 1, V(x) = x²/2. Exact result: ⟨x²⟩ = ½ coth(β/2).
 
 ## Plan
 
-- [ ] Primitive-action PIMC with bead moves and whole-path shift moves (`pimc.py`)
+- [x] Primitive-action PIMC with bead moves and whole-path shift moves (`pimc.py`)
 - [ ] Energy estimators (thermodynamic and virial) and their variances
 - [ ] Ground-state limit: ⟨x²⟩ → 1/2 as β grows
 - [ ] Anharmonic oscillator V = x²/2 + λx⁴, compared with exact diagonalisation on a grid
