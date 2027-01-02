@@ -91,3 +91,38 @@ if __name__ == "__main__":
     for M in [4, 8, 16, 32]:
         x2, err, acc = run(beta=beta, M=M)
         print(f"{M:3d}   {x2:.4f} +- {err:.4f}   {exact_discrete(beta, M):.4f}            {acc:.2f}")
+
+
+def run_energy(beta=4.0, M=32, n_sweeps=20000, n_therm=2000, seed=0):
+    """Sample the energy with two estimators; return (E_thermo, err, E_virial, err).
+
+    Thermodynamic estimator (from -d ln Z / d beta with the primitive action):
+        E_T = M / (2 beta) - sum_k (x_{k+1} - x_k)^2 / (2 tau beta) + (1/M) sum_k V(x_k)
+    Its spring term is a difference of two large numbers, so its variance grows with M.
+
+    Virial estimator (uses the virial theorem to remove the kinetic term):
+        E_V = (1/M) sum_k [ V(x_k) + x_k V'(x_k) / 2 ]
+    For V = x^2/2 this is just the mean of x^2, with variance that stays flat in M.
+
+    Exact: E = (1/2) coth(beta / 2).
+    """
+    rng = np.random.default_rng(seed)
+    tau = beta / M
+    step = np.sqrt(tau)
+    x = np.zeros(M)
+    even, odd = np.arange(0, M, 2), np.arange(1, M, 2)
+    e_t, e_v = [], []
+    for sweep in range(n_sweeps + n_therm):
+        for idx in (even, odd):
+            new = x[idx] + step * rng.uniform(-1, 1, idx.size)
+            ok = rng.random(idx.size) < np.exp(-delta_action(x, idx, new, tau))
+            x[idx[ok]] = new[ok]
+        d = rng.uniform(-1, 1)
+        if rng.random() < np.exp(-tau * 0.5 * np.sum((x + d) ** 2 - x**2)):
+            x += d
+        if sweep >= n_therm:
+            springs = np.sum((np.roll(x, -1) - x) ** 2)
+            V = 0.5 * x**2
+            e_t.append(M / (2 * beta) - springs / (2 * tau * beta) + V.mean())
+            e_v.append(np.mean(V + 0.5 * x * x))          # x V'(x) = x^2 here
+    return np.mean(e_t), binned_error(e_t), np.mean(e_v), binned_error(e_v)
